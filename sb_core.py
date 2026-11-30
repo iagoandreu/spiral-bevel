@@ -974,7 +974,7 @@ TOOLTIP = ('Build a spiral bevel pinion and the gear it drives.\n\n'
 PANELS = ['SolidCreatePanel']
 
 
-def _install_native(app, ui, created_handler_factory):
+def install(app, ui, created_handler_factory):
     old = ui.commandDefinitions.itemById(CMD_ID)
     if old:
         old.deleteMe()
@@ -991,7 +991,7 @@ def _install_native(app, ui, created_handler_factory):
     return placed
 
 
-def _uninstall_native(ui):
+def uninstall(ui):
     for pid in PANELS:
         panel = ui.allToolbarPanels.itemById(pid)
         if panel:
@@ -1403,21 +1403,3 @@ DEV_COMMANDS = {
     'build': dev_build,
     'sweep': dev_sweep,
 }
-
-# --- PSD toolbar tab (psd_tab.py, shared by the suite) ----------------------------------- #
-
-PSD_ENTRIES = [(CMD_ID, 'mechanism')]
-
-
-def install(*args):
-    res = _install_native(*args)
-    import psd_tab
-    psd_tab.adopt(args[1], PSD_ENTRIES)
-    return res
-
-
-def uninstall(ui):
-    import psd_tab
-    for cid, _g in PSD_ENTRIES:
-        psd_tab.unplace(ui, cid)
-    _uninstall_native(ui)
